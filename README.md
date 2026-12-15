@@ -17,6 +17,8 @@ SHUSH is an emoji-native surface language; SHUSHOS is the proposed runtime/contr
 - [Benchmark runner](tools/run_llm_benchmark.py)
 - [Benchmark result assembler](tools/assemble_benchmark_results.py)
 - [Benchmark protocol](docs/BENCHMARK_PROTOCOL.md)
+- [Contributor attribution](CONTRIBUTORS.md)
+- [Emoji work attribution and implementation map](docs/EMOJI_ATTRIBUTION.md)
 
 ## Status
 
@@ -40,13 +42,11 @@ The validator uses only the Python standard library. It checks required fields a
 4. Separate planned, implemented, and tested states.
 5. Measure token savings and correctness instead of assuming compression improves quality.
 
-
 ## License
 
 Copyright (C) 2026 William Gunnell Cox.
 
 This project is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
-
 
 ## Project at a glance
 
@@ -64,4 +64,11 @@ This uses Python's standard library. See the linked specification, registry file
 
 **How to evaluate it:** Run the validator and project tests available in the repository. Report the environment and exact commands used. Treat performance or LLM-efficiency claims as unverified unless a reproducible benchmark and results are provided.
 
-**Attribution and license:** Copyright notice and GPL-3.0-or-later terms are in this repository's LICENSE and documentation.
+## Attribution
+
+**William Gunnell Cox** — founder, architect, and project lead.  
+**Nathaniel Baker Rudd** — co-creator and contributor to emoji coding, EmojiGlyphics integration, and symbolic visual-language design.
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) and [docs/EMOJI_ATTRIBUTION.md](docs/EMOJI_ATTRIBUTION.md) for the contribution scope and repository-specific implementation map. The map identifies related files without making unsupported file-by-file authorship claims.
+
+**Attribution and license:** Copyright notice and GPL-3.0-or-later terms are in this repository's LICENSE and documentation. This attribution update does not change the repository license.
