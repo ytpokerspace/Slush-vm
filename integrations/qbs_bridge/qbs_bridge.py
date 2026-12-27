@@ -103,9 +103,13 @@ def handle_request(
         if not isinstance(approval_id, str) or not approval_id:
             return _error(request_id, "E_APPROVAL_INVALID",
                           "approval_id must be a non-empty string")
-        if approval_validator is None or not approval_validator(
-            approval_id, operation, payload
-        ):
+        try:
+            verified = approval_validator is not None and approval_validator(
+                approval_id, operation, payload
+            )
+        except Exception:
+            verified = False
+        if not verified:
             return _error(request_id, "E_APPROVAL_UNVERIFIED",
                           "approval could not be verified by the QBS host")
 
