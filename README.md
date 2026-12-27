@@ -17,6 +17,7 @@ SHUSH is an emoji-native surface language; SHUSHOS is the proposed runtime/contr
 - [Benchmark runner](tools/run_llm_benchmark.py)
 - [Benchmark result assembler](tools/assemble_benchmark_results.py)
 - [Benchmark protocol](docs/BENCHMARK_PROTOCOL.md)
+- [QBS shared-workforce bridge](integrations/qbs_bridge/README.md)
 
 ## Status
 
@@ -40,13 +41,11 @@ The validator uses only the Python standard library. It checks required fields a
 4. Separate planned, implemented, and tested states.
 5. Measure token savings and correctness instead of assuming compression improves quality.
 
-
 ## License
 
 Copyright (C) 2026 William Gunnell Cox.
 
 This project is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
-
 
 ## Project at a glance
 
@@ -55,9 +54,11 @@ This project is licensed under the GNU General Public License v3.0 or later (GPL
 **Why it matters:** Symbolic interfaces are only useful when their meaning is unambiguous and their behavior can be checked. This project explores explicit capability metadata and validation rather than treating an emoji as executable behavior by itself.
 
 **Try the validator:**
-```sh
+
+~~~sh
 python3 tools/validate_registry.py
-```
+~~~
+
 This uses Python's standard library. See the linked specification, registry files, security model, and implementation-status document for scope and limitations.
 
 **Current status:** The repository documents a design draft and includes a standalone C11 capability-dispatch prototype, an offline Python workflow demo, and a benchmark harness. It is not yet a complete integrated VM/parser. Planned capabilities are not automatically implemented capabilities.

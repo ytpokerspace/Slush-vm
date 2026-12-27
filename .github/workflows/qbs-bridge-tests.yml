@@ -1,0 +1,33 @@
+name: QBS bridge contract tests
+
+on:
+  push:
+    paths:
+      - "integrations/qbs_bridge/**"
+      - ".github/workflows/qbs-bridge-tests.yml"
+  pull_request:
+    paths:
+      - "integrations/qbs_bridge/**"
+      - ".github/workflows/qbs-bridge-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bridge-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile bridge
+        run: python -m py_compile integrations/qbs_bridge/qbs_bridge.py
+      - name: Run bridge contract tests
+        run: python -m unittest discover -s integrations/qbs_bridge/tests -v
