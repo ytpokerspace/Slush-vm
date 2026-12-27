@@ -3,6 +3,7 @@
 SHUSH is an emoji-native surface language; SHUSHOS is the proposed runtime/control plane for resolving aliases to canonical, typed, versioned capabilities.
 
 ## Documents
+- [ARC-independent research capability runtime](docs/RESEARCH_RUNTIME.md)
 
 - [Language and VM specification](docs/SHUSHOS_SPEC.md)
 - [Capability contracts](registry/capabilities.json)
