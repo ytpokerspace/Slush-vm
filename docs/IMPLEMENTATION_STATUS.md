@@ -38,3 +38,8 @@ To complete integration, the real compiler/VM source needs to be committed to th
 3. Run the live benchmark with a fixed model and provider, first as a 3-call smoke test and then all 60 requests.
 4. Repeat the benchmark across multiple runs; publish raw results and compare accuracy, provider-reported tokens, latency, and total cost per successful task.
 5. Expand beyond string utilities to nontrivial tasks and include registry/tool/runtime overhead before making any efficiency claim.
+
+
+## Solver separation
+
+The shared research-capability runtime is maintained in `runtime/` without solver adapters or solver-specific dependencies. Solver research belongs in separate repositories/workspaces and must not be imported into Slush-vm.
