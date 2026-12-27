@@ -26,7 +26,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: \${{ matrix.python-version }}
+          python-version: ${{ matrix.python-version }}
       - name: Compile bridge
         run: python -m py_compile integrations/qbs_bridge/qbs_bridge.py
       - name: Run bridge contract tests
