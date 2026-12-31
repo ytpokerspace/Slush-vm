@@ -30,9 +30,11 @@ def validate_data(vocab: Any, caps: Any) -> list[str]:
     """Return all registry schema errors without raising on malformed input."""
     errors: list[str] = []
     if not isinstance(vocab, dict):
-        return ["vocabulary: top-level value must be an object"]
+        errors.append("vocabulary: top-level value must be an object")
+        vocab = {}
     if not isinstance(caps, dict):
-        return ["capabilities: top-level value must be an object"]
+        errors.append("capabilities: top-level value must be an object")
+        caps = {}
 
     entries = vocab.get("entries")
     if not isinstance(entries, list):
