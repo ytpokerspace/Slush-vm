@@ -1,6 +1,6 @@
 # SHUSH implementation status
 
-Updated: 2026-10-13
+Updated: 2026-12-30
 
 This page separates verified implementation from design intent.
 
@@ -12,9 +12,15 @@ This page separates verified implementation from design intent.
 - Standalone C11 capability-dispatch reference accepts an explicit namespace, emoji symbol, canonical capability ID, exact version, permission, and string argument.
 - C dispatcher rejects unknown aliases, wrong namespace, canonical-ID mismatch, version mismatch, untested capability status, and permission mismatch.
 - C strict-warning build and 13 C self-tests, including null-symbol and null-output-pointer rejection.
+- Registry validator rejects malformed top-level JSON shapes and malformed registry entries; dedicated regression tests cover these cases.
 - 20 deterministic task definitions; CI executes all 20 against the compiled C dispatcher and compares outputs with expected answers.
 - 60 prompt variants exported for later model runs.
 - Live benchmark runner, raw-record assembler, report tool, and manually triggered GitHub Actions workflow. Live model calls are opt-in and require a repository secret.
+
+## Current repair-branch validation
+
+- GitHub Actions run 327 reached the Python test suite and failed on a regression-test expectation that incorrectly expected two independent top-level schema errors from a validator that returned after the first. The validator was corrected to report both errors; a successful run for the corrected commit has not yet been observed.
+- Do not treat the new registry-validator regression tests or the full repair branch as passed until GitHub Actions completes successfully.
 
 ## Not yet verified or implemented
 
