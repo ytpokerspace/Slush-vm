@@ -11,7 +11,7 @@ This page separates verified implementation from design intent.
 - JSON vocabulary/alias/demo contracts generate c/generated_registry.h; CI checks the committed header is current.
 - Standalone C11 capability-dispatch reference accepts an explicit namespace, emoji symbol, canonical capability ID, exact version, permission, and string argument.
 - C dispatcher rejects unknown aliases, wrong namespace, canonical-ID mismatch, version mismatch, untested capability status, and permission mismatch.
-- C strict-warning build and 9 C self-tests.
+- C strict-warning build and 13 C self-tests, including null-symbol and null-output-pointer rejection.
 - 20 deterministic task definitions; CI executes all 20 against the compiled C dispatcher and compares outputs with expected answers.
 - 60 prompt variants exported for later model runs.
 - Live benchmark runner, raw-record assembler, report tool, and manually triggered GitHub Actions workflow. Live model calls are opt-in and require a repository secret.
