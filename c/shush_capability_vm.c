@@ -2,6 +2,8 @@
  * SHUSH capability VM — C11 reference slice.
  * This is a small, dependency-free dispatch prototype, not the full SHUSH parser/VM.
  * Aliases resolve only in an explicit namespace to exact canonical ID + version.
+ * Copyright (C) 2026 William Gunnell Cox.
+ * Licensed under GPL-3.0-or-later; see the repository LICENSE.
  */
 #include <ctype.h>
 #include <stdio.h>
@@ -22,6 +24,7 @@ typedef enum {
     E_PERMISSION_DENIED,
     E_INPUT_TYPE,
     E_OUTPUT_TYPE,
+    E_ARGUMENT_REQUIRED,
     E_USAGE
 } ShushStatus;
 
@@ -56,6 +59,7 @@ static const char *status_name(ShushStatus status) {
         case E_PERMISSION_DENIED: return "E_PERMISSION_DENIED";
         case E_INPUT_TYPE: return "E_INPUT_TYPE";
         case E_OUTPUT_TYPE: return "E_OUTPUT_TYPE";
+        case E_ARGUMENT_REQUIRED: return "E_ARGUMENT_REQUIRED";
         case E_USAGE: return "E_USAGE";
         default: return "E_UNKNOWN";
     }
@@ -73,6 +77,8 @@ static ShushStatus resolve_alias(const char *symbol, const char *name_space,
                                  const Capability **out) {
     size_t i, matches = 0;
     const Capability *found = NULL;
+    if (!out || !symbol) return E_ARGUMENT_REQUIRED;
+    *out = NULL;
     if (!name_space || !*name_space) return E_NAMESPACE_REQUIRED;
     for (i = 0; i < CAPABILITY_COUNT; ++i) {
         if (strcmp(CAPABILITIES[i].symbol, symbol) == 0 &&
@@ -128,7 +134,15 @@ static ShushStatus invoke(const char *symbol, const char *name_space,
                           const char **output_type) {
     const Capability *alias = NULL;
     const Capability *cap;
-    ShushStatus status = resolve_alias(symbol, name_space, &alias);
+    ShushStatus status;
+
+    /* Validate caller-owned output slots before resolving or dispatching. */
+    if (!string_result || !number_result || !output_type)
+        return E_ARGUMENT_REQUIRED;
+    *string_result = NULL;
+    *number_result = 0;
+    *output_type = NULL;
+    status = resolve_alias(symbol, name_space, &alias);
     if (status != SHUSH_OK) return status;
 
     /* If a caller supplied canonical identity, it must match the alias exactly. */
@@ -186,6 +200,8 @@ static int self_test(void) {
     CHECK("resolve normalize alias", resolve_alias("🧹", "workflow", &alias), SHUSH_OK);
     CHECK("unknown emoji rejected", resolve_alias("🦄", "workflow", &alias), E_ALIAS_NOT_FOUND);
     CHECK("namespace required", resolve_alias("🧹", "", &alias), E_NAMESPACE_REQUIRED);
+    CHECK("null symbol rejected", resolve_alias(NULL, "workflow", &alias), E_ARGUMENT_REQUIRED);
+    CHECK("null resolver output rejected", resolve_alias("🧹", "workflow", NULL), E_ARGUMENT_REQUIRED);
     CHECK("wrong namespace rejected", resolve_alias("🧹", "language", &alias), E_ALIAS_NOT_FOUND);
 
     ++total;
@@ -219,6 +235,12 @@ static int self_test(void) {
     CHECK("permission denied",
           invoke("🧹", "workflow", "text.normalize", "1.0.0", "fs.write",
                  "x", &s, &n, &out_type), E_PERMISSION_DENIED);
+    CHECK("null output slot rejected",
+          invoke("🧹", "workflow", "text.normalize", "1.0.0", PERM_EXEC,
+                 "x", NULL, &n, &out_type), E_ARGUMENT_REQUIRED);
+    CHECK("null symbol rejected before lookup",
+          invoke(NULL, "workflow", "text.normalize", "1.0.0", PERM_EXEC,
+                 "x", &s, &n, &out_type), E_ARGUMENT_REQUIRED);
 
 #undef CHECK
     printf("C capability VM self-test: %d/%d passed\n", passed, total);

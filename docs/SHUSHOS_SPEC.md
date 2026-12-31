@@ -44,7 +44,7 @@ See [ERRORS_AND_DIAGNOSTICS.md](ERRORS_AND_DIAGNOSTICS.md) and [PLATFORM_REGISTR
 
 ## Security
 
-See [SECURITY_MODEL.md](SECURITY_MODEL.md). The registry alone is not a security boundary; enforce permissions at dispatch time and OS-level constraints for filesystem, process, network, storage, Registry, cloud, and device operations.
+See [SECURITY_MODEL.md](SECURITY_MODEL.md). The registry alone is not a security boundary; enforce permissions at dispatch time and OS-level constraints for filesystem, process, network, storage, Registry, cloud, and device operations. The current Python workflow runner is an offline prototype and does not provide an OS sandbox.
 
 ## Validate
 
@@ -52,9 +52,10 @@ Run:
 
 ~~~sh
 python3 tools/validate_registry.py
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 ~~~
 
-The validator checks required fields and duplicate canonical IDs and reports reused emoji aliases. A clean manifest is necessary but not sufficient for runtime correctness.
+The validator checks top-level JSON shapes, required fields, field types, tested-capability test records, and duplicate canonical IDs, and reports reused emoji aliases. A clean manifest is necessary but not sufficient for runtime correctness.
 
 ## Evaluation plan
 
